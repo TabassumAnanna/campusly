@@ -4,9 +4,16 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1000,
     height: 700,
-    title: 'Campusly'
+    minWidth: 700,
+    minHeight: 500,
+    title: 'Campusly',
+    autoHideMenuBar: true
   });
   win.loadFile('index.html');
 }
 
 app.whenReady().then(createWindow);
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});
