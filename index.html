@@ -3,19 +3,60 @@
 <head>
   <title>Campusly</title>
   <style>
-    body { font-family: Arial; margin: 20px; }
-    input, button { padding: 8px; margin: 4px; }
+    body { font-family: Arial; margin: 0; background: #f4f6f9; }
+    header { background: #2c3e50; color: white; padding: 14px 20px; }
+    nav { background: #34495e; padding: 8px 20px; }
+    nav button { background: none; color: white; border: none; padding: 8px 16px; cursor: pointer; font-size: 15px; }
+    nav button.active { background: #1abc9c; border-radius: 4px; }
+    .page { display: none; padding: 20px; }
+    .page.show { display: block; }
+    input, select, button { padding: 8px; margin: 4px; }
     li { margin: 6px 0; }
     .del { background: #e74c3c; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    .add { background: #1abc9c; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    td, th { border: 1px solid #ccc; padding: 8px 12px; }
   </style>
 </head>
 <body>
-  <h1>Campusly</h1>
-  <input id="name" placeholder="Student name">
-  <button onclick="addStudent()">Add</button>
-  <br>
-  <input id="search" placeholder="Search student..." oninput="render()">
-  <ul id="list"></ul>
+  <header><h2 style="margin:0">Campusly</h2></header>
+  <nav>
+    <button id="btn-students" onclick="showPage('students')">Students</button>
+    <button id="btn-notice" onclick="showPage('notice')">Notice Board</button>
+    <button id="btn-routine" onclick="showPage('routine')">Class Routine</button>
+  </nav>
+
+  <div id="students" class="page">
+    <h3>Students</h3>
+    <input id="name" placeholder="Student name">
+    <button class="add" onclick="addStudent()">Add</button><br>
+    <input id="search" placeholder="Search student..." oninput="renderStudents()">
+    <ul id="list"></ul>
+  </div>
+
+  <div id="notice" class="page">
+    <h3>Notice Board</h3>
+    <input id="noticeTitle" placeholder="Notice title">
+    <input id="noticeText" placeholder="Details">
+    <button class="add" onclick="addNotice()">Add Notice</button>
+    <ul id="noticeList"></ul>
+  </div>
+
+  <div id="routine" class="page">
+    <h3>Class Routine</h3>
+    <select id="day">
+      <option>Saturday</option><option>Sunday</option><option>Monday</option>
+      <option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+    </select>
+    <input id="subject" placeholder="Subject">
+    <input id="time" placeholder="Time (e.g. 10:00 AM)">
+    <button class="add" onclick="addRoutine()">Add Class</button>
+    <table>
+      <thead><tr><th>Day</th><th>Subject</th><th>Time</th><th></th></tr></thead>
+      <tbody id="routineList"></tbody>
+    </table>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
