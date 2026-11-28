@@ -1,14 +1,14 @@
 {
   "name": "campusly",
   "version": "1.0.0",
-  "description": "",
+  "description": "Campusly - a campus management desktop app (students, notice board, class routine) built with Electron.js",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["electron", "campus", "student-management"],
+  "author": "Noshin Tabassum Ananna",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
