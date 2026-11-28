@@ -39,11 +39,12 @@ function deleteStudent(i) {
 }
 function renderStudents() {
   const q = document.getElementById('search').value.toLowerCase();
-  document.getElementById('list').innerHTML = students
+  const html = students
     .map((s, i) => ({ s, i }))
     .filter(x => x.s.toLowerCase().includes(q))
-    .map(x => `<li>${esc(x.s)} <button class="del" onclick="deleteStudent(${x.i})">Delete</button></li>`)
+    .map(x => `<li class="item"><span>${esc(x.s)}</span><button class="del" onclick="deleteStudent(${x.i})">Delete</button></li>`)
     .join('');
+  document.getElementById('list').innerHTML = html || '<li class="empty">No students found</li>';
 }
 
 // ---------- Notice ----------
@@ -63,9 +64,10 @@ function deleteNotice(i) {
   renderNotices();
 }
 function renderNotices() {
-  document.getElementById('noticeList').innerHTML = notices
-    .map((n, i) => `<li><b>${esc(n.title)}</b> (${n.date})<br>${esc(n.text)} <button class="del" onclick="deleteNotice(${i})">Delete</button></li>`)
+  const html = notices
+    .map((n, i) => `<li class="item"><div><b>${esc(n.title)}</b> <small>(${n.date})</small><br><small>${esc(n.text)}</small></div><button class="del" onclick="deleteNotice(${i})">Delete</button></li>`)
     .join('');
+  document.getElementById('noticeList').innerHTML = html || '<li class="empty">No notices yet</li>';
 }
 
 // ---------- Routine ----------
@@ -86,9 +88,10 @@ function deleteRoutine(i) {
   renderRoutines();
 }
 function renderRoutines() {
-  document.getElementById('routineList').innerHTML = routines
+  const html = routines
     .map((r, i) => `<tr><td>${r.day}</td><td>${esc(r.subject)}</td><td>${esc(r.time)}</td><td><button class="del" onclick="deleteRoutine(${i})">Delete</button></td></tr>`)
     .join('');
+  document.getElementById('routineList').innerHTML = html || '<tr><td colspan="4" class="empty">No classes added</td></tr>';
 }
 
 renderStudents();

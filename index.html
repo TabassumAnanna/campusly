@@ -1,25 +1,134 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <title>Campusly</title>
   <style>
-    body { font-family: Arial; margin: 0; background: #f4f6f9; }
-    header { background: #2c3e50; color: white; padding: 14px 20px; }
-    nav { background: #34495e; padding: 8px 20px; }
-    nav button { background: none; color: white; border: none; padding: 8px 16px; cursor: pointer; font-size: 15px; }
-    nav button.active { background: #1abc9c; border-radius: 4px; }
-    .page { display: none; padding: 20px; }
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --danger: #ef4444;
+      --bg: #f3f4f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 22px 30px;
+    }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+    header p { margin: 4px 0 0; opacity: 0.85; font-size: 14px; }
+    nav {
+      background: var(--card);
+      padding: 10px 30px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    nav button:hover { background: #eef0ff; color: var(--primary); }
+    nav button.active { background: var(--primary); color: white; }
+    .page { display: none; padding: 25px 30px; max-width: 900px; margin: 0 auto; }
     .page.show { display: block; }
-    input, select, button { padding: 8px; margin: 4px; }
-    li { margin: 6px 0; }
-    .del { background: #e74c3c; color: white; border: none; cursor: pointer; border-radius: 4px; }
-    .add { background: #1abc9c; color: white; border: none; cursor: pointer; border-radius: 4px; }
-    table { border-collapse: collapse; margin-top: 10px; }
-    td, th { border: 1px solid #ccc; padding: 8px 12px; }
+    h3 { margin-top: 0; font-size: 22px; }
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 18px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      flex: 1;
+      min-width: 140px;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+    button { font-family: inherit; }
+    .add {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .add:hover { background: var(--primary-dark); }
+    .del {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .del:hover { background: var(--danger); color: white; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .item {
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-left: 4px solid var(--primary);
+      transition: transform 0.15s;
+    }
+    .item:hover { transform: translateX(4px); }
+    .item small { color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); padding: 25px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    th { background: var(--primary); color: white; text-align: left; padding: 12px 14px; }
+    td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+    tr:hover td { background: #f9fafb; }
   </style>
 </head>
 <body>
-  <header><h2 style="margin:0">Campusly</h2></header>
+  <header>
+    <h1>Campusly</h1>
+    <p>Campus Management System</p>
+  </header>
+
   <nav>
     <button id="btn-students" onclick="showPage('students')">Students</button>
     <button id="btn-notice" onclick="showPage('notice')">Notice Board</button>
@@ -28,29 +137,43 @@
 
   <div id="students" class="page">
     <h3>Students</h3>
-    <input id="name" placeholder="Student name">
-    <button class="add" onclick="addStudent()">Add</button><br>
-    <input id="search" placeholder="Search student..." oninput="renderStudents()">
+    <div class="card">
+      <div class="row">
+        <input id="name" placeholder="Student name">
+        <button class="add" onclick="addStudent()">Add</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="search" placeholder="Search student..." oninput="renderStudents()">
+      </div>
+    </div>
     <ul id="list"></ul>
   </div>
 
   <div id="notice" class="page">
     <h3>Notice Board</h3>
-    <input id="noticeTitle" placeholder="Notice title">
-    <input id="noticeText" placeholder="Details">
-    <button class="add" onclick="addNotice()">Add Notice</button>
+    <div class="card">
+      <div class="row">
+        <input id="noticeTitle" placeholder="Notice title">
+        <input id="noticeText" placeholder="Details">
+        <button class="add" onclick="addNotice()">Add Notice</button>
+      </div>
+    </div>
     <ul id="noticeList"></ul>
   </div>
 
   <div id="routine" class="page">
     <h3>Class Routine</h3>
-    <select id="day">
-      <option>Saturday</option><option>Sunday</option><option>Monday</option>
-      <option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
-    </select>
-    <input id="subject" placeholder="Subject">
-    <input id="time" placeholder="Time (e.g. 10:00 AM)">
-    <button class="add" onclick="addRoutine()">Add Class</button>
+    <div class="card">
+      <div class="row">
+        <select id="day">
+          <option>Saturday</option><option>Sunday</option><option>Monday</option>
+          <option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+        </select>
+        <input id="subject" placeholder="Subject">
+        <input id="time" placeholder="Time (e.g. 10:00 AM)">
+        <button class="add" onclick="addRoutine()">Add Class</button>
+      </div>
+    </div>
     <table>
       <thead><tr><th>Day</th><th>Subject</th><th>Time</th><th></th></tr></thead>
       <tbody id="routineList"></tbody>
